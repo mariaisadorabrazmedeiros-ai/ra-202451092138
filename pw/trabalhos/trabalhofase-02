@@ -1,1 +1,1700 @@
+/* ==================================================
+   ARQUIVO: package.json
+   ================================================== */
+
+{
+  "name": "pets-adocao",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@vitejs/plugin-react": "^4.5.0",
+    "jsdom": "^26.1.0",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
+
+
+/* ==================================================
+   ARQUIVO: vite.config.js
+   ================================================== */
+
+/// <reference types="vitest" />
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: "./src/test/setup.js"
+  }
+});
+
+
+/* ==================================================
+   ARQUIVO: index.html
+   ================================================== */
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pets para Adoção - Encontre seu novo melhor amigo</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
+
+
+/* ==================================================
+   ARQUIVO: vercel.json
+   ================================================== */
+
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+
+
+/* ==================================================
+   ARQUIVO: public/_redirects
+   ================================================== */
+
+/*    /index.html   200
+
+
+/* ==================================================
+   ARQUIVO: .gitignore
+   ================================================== */
+
+node_modules
+dist
+.vercel
+.netlify
+
+
+/* ==================================================
+   ARQUIVO: public/api/pets.json
+   ================================================== */
+
+[
+  { "id": "001", "nome": "Mel", "especie": "Cão", "idade": "8 meses", "descricao": "Carinhosa e brincalhona.", "porte": "Médio", "sexo": "Fêmea", "raca": "SRD", "cidade": "Belo Horizonte/MG", "faixaEtaria": "Jovem", "status": "Disponível", "imagem": "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80", "alt": "Mel, cadela disponível para adoção" },
+  { "id": "002", "nome": "Theo", "especie": "Gato", "idade": "1 ano", "descricao": "Calmo e companheiro.", "porte": "Pequeno", "sexo": "Macho", "raca": "SRD", "cidade": "Belo Horizonte/MG", "faixaEtaria": "Jovem", "status": "Disponível", "imagem": "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=600&q=80", "alt": "Theo, gato disponível para adoção" },
+  { "id": "003", "nome": "Luna", "especie": "Cão", "idade": "2 anos", "descricao": "Dócil e tranquila.", "porte": "Médio", "sexo": "Fêmea", "raca": "SRD", "cidade": "Belo Horizonte/MG", "faixaEtaria": "Adulto", "status": "Disponível", "imagem": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80", "alt": "Luna, cadela disponível para adoção" },
+  { "id": "004", "nome": "Max", "especie": "Cão", "idade": "3 anos", "descricao": "Amigável e ativo.", "porte": "Grande", "sexo": "Macho", "raca": "Labrador", "cidade": "Belo Horizonte/MG", "faixaEtaria": "Adulto", "status": "Disponível", "imagem": "https://images.unsplash.com/photo-1568572933382-74d440642117?auto=format&fit=crop&w=600&q=80", "alt": "Max, cachorro disponível para adoção" },
+  { "id": "005", "nome": "Nina", "especie": "Gato", "idade": "10 meses", "descricao": "Carinhosa e curiosa.", "porte": "Pequeno", "sexo": "Fêmea", "raca": "SRD", "cidade": "Belo Horizonte/MG", "faixaEtaria": "Jovem", "status": "Disponível", "imagem": "https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=600&q=80", "alt": "Nina, gata disponível para adoção" },
+  { "id": "006", "nome": "Thor", "especie": "Cão", "idade": "1 ano e 6 meses", "descricao": "Brincalhão e dócil.", "porte": "Grande", "sexo": "Macho", "raca": "SRD", "cidade": "Belo Horizonte/MG", "faixaEtaria": "Jovem", "status": "Disponível", "imagem": "https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=600&q=80", "alt": "Thor, cachorro disponível para adoção" },
+  { "id": "007", "nome": "Amora", "especie": "Gato", "idade": "2 anos", "descricao": "Tranquila e carinhosa.", "porte": "Pequeno", "sexo": "Fêmea", "raca": "SRD", "cidade": "Belo Horizonte/MG", "faixaEtaria": "Adulto", "status": "Disponível", "imagem": "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80", "alt": "Amora, gata disponível para adoção" },
+  { "id": "008", "nome": "Bob", "especie": "Cão", "idade": "4 anos", "descricao": "Companheiro e obediente.", "porte": "Médio", "sexo": "Macho", "raca": "Beagle", "cidade": "Belo Horizonte/MG", "faixaEtaria": "Adulto", "status": "Disponível", "imagem": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80", "alt": "Bob, cachorro disponível para adoção" }
+]
+
+
+/* ==================================================
+   ARQUIVO: src/main.jsx
+   ================================================== */
+
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App.jsx";
+import { PetsProvider } from "./context/PetsContext.jsx";
+import "./index.css";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <BrowserRouter>
+      <PetsProvider>
+        <App />
+      </PetsProvider>
+    </BrowserRouter>
+  </StrictMode>
+);
+
+
+/* ==================================================
+   ARQUIVO: src/App.jsx
+   ================================================== */
+
+import { Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout.jsx";
+import ComoAjudar from "./pages/ComoAjudar.jsx";
+import Faq from "./pages/Faq.jsx";
+import SobreSite from "./pages/SobreSite.jsx";
+import Adocao from "./pages/Adocao.jsx";
+import Pets from "./pages/Pets.jsx";
+import PetDetalhe from "./pages/PetDetalhe.jsx";
+import NaoEncontrada from "./pages/NaoEncontrada.jsx";
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<ComoAjudar />} />
+        <Route path="faq" element={<Faq />} />
+        <Route path="sobre-o-site" element={<SobreSite />} />
+        <Route path="adocao" element={<Adocao />} />
+        <Route path="pets" element={<Pets />} />
+        <Route path="pets/:id" element={<PetDetalhe />} />
+        <Route path="*" element={<NaoEncontrada />} />
+      </Route>
+    </Routes>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/index.css
+   ================================================== */
+
+/* Estilos da Fase 1 preservados */
+:root {
+  --marrom: #713600;
+  --marrom-escuro: #512600;
+  --amarelo: #fdfbd4;
+  --azul: #1f3864;
+  --fundo: #f5f7fa;
+  --branco: #ffffff;
+  --borda: #e2e8f0;
+  --espaco: 20px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  color: #1e293b;
+  background: var(--fundo);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a {
+  color: var(--azul);
+}
+header {
+  background: var(--marrom);
+  color: var(--branco);
+  padding: 24px 32px 16px;
+}
+.site-nome {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.subtitulo-site {
+  font-size: 14px;
+  color: #f7f7f7;
+  margin: 0;
+}
+nav {
+  background: var(--amarelo);
+  padding: 10px 32px;
+}
+nav a {
+  color: #020202;
+  text-decoration: none;
+  margin-right: 20px;
+  font-size: 14px;
+}
+nav a:hover,
+nav a:focus {
+  text-decoration: underline;
+}
+main.conteudo {
+  display: flex;
+  gap: 24px;
+  padding: 28px 32px;
+  align-items: flex-start;
+}
+.miolo {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+aside {
+  flex: 0 0 250px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+.post {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #c05800;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--azul);
+  margin: 22px 0 10px;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--azul);
+  margin: 0 0 6px;
+}
+p {
+  margin: 0 0 12px;
+}
+ul {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+li {
+  margin-bottom: 4px;
+}
+figure {
+  margin: 18px 0 24px;
+}
+figure img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border-radius: 8px;
+}
+figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #475569;
+}
+form {
+  display: grid;
+  gap: 20px;
+}
+fieldset {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 18px;
+}
+legend {
+  font-weight: 700;
+  color: var(--azul);
+  padding: 0 8px;
+}
+label,
+.label-grupo {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  font: inherit;
+  background: var(--branco);
+}
+textarea {
+  resize: vertical;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  width: auto;
+  margin-right: 6px;
+}
+.opcoes label {
+  display: inline-block;
+  margin-right: 18px;
+  font-weight: 400;
+}
+button {
+  width: fit-content;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--marrom);
+  color: var(--branco);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--marrom-escuro);
+}
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid #2e75b6;
+  outline-offset: 3px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco);
+}
+.card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.card-conteudo {
+  padding: 15px;
+}
+.card-conteudo span {
+  display: inline-block;
+  background: #eef3fa;
+  color: var(--azul);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8fafc;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+.filtros label {
+  margin: 0 0 6px;
+}
+.resultado-busca {
+  font-weight: 600;
+  color: var(--azul);
+}
+.dados-pet {
+  font-size: 14px;
+  margin: 10px 0;
+}
+.botao-adotar {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--marrom);
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.botao-adotar:hover {
+  background: var(--marrom-escuro);
+}
+.confirmacao {
+  display: none;
+  margin-top: 18px;
+  padding: 14px;
+  background: #e8f5e9;
+  border: 1px solid #81c784;
+  border-radius: 6px;
+  color: #1b5e20;
+  font-weight: 600;
+}
+footer {
+  background: #38240D;
+  color: var(--branco);
+  padding: 18px 32px;
+  font-size: 13px;
+  text-align: center;
+}
+footer p {
+  margin: 4px 0;
+}
+footer a {
+  color: var(--branco);
+}
+.selo {
+  display: inline-block;
+  background: #eef3fa;
+  color: var(--azul);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+main.conteudo {
+  flex-direction: column;
+  padding: 20px;
+}
+aside {
+  width: 100%;
+  flex-basis: auto;
+}
+header,
+nav,
+footer {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+nav a {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+/* Fase 2: indica a rota ativa no menu (NavLink define aria-current="page") */
+nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+/* Fase 2: mensagens de carregamento e erro da API */
+.mensagem-erro {
+  padding: 14px;
+  background: #fdecea;
+  border: 1px solid #e57373;
+  border-radius: 6px;
+  color: #8a1c1c;
+  font-weight: 600;
+}
+/* Fase 2: link "Ver detalhes" do card */
+.link-detalhes {
+  display: inline-block;
+  margin-top: 8px;
+  margin-right: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  main.conteudo {
+    flex-direction: row;
+  }
+  aside {
+    width: auto;
+  }
+}
+@media (min-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+/* ==================================================
+   ARQUIVO: src/context/PetsContext.jsx
+   ================================================== */
+
+import { createContext, useContext, useEffect, useState } from "react";
+
+const PetsContext = createContext(null);
+
+export const URL_API_PETS = `${import.meta.env.BASE_URL}api/pets.json`;
+
+export function PetsProvider({ children }) {
+  const [pets, setPets] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState(null);
+  const [petSelecionado, setPetSelecionado] = useState("");
+
+  useEffect(() => {
+    const controle = new AbortController();
+
+    async function carregarPets() {
+      try {
+        setCarregando(true);
+        setErro(null);
+        const resposta = await fetch(URL_API_PETS, { signal: controle.signal });
+        if (!resposta.ok) {
+          throw new Error(`Erro ${resposta.status} ao buscar os pets.`);
+        }
+        const dados = await resposta.json();
+        setPets(dados);
+      } catch (e) {
+        if (e.name !== "AbortError") {
+          setErro("Não foi possível carregar os pets. Tente novamente mais tarde.");
+        }
+      } finally {
+        if (!controle.signal.aborted) {
+          setCarregando(false);
+        }
+      }
+    }
+
+    carregarPets();
+    return () => controle.abort();
+  }, []);
+
+  const valor = { pets, carregando, erro, petSelecionado, setPetSelecionado };
+
+  return <PetsContext.Provider value={valor}>{children}</PetsContext.Provider>;
+}
+
+export function usePets() {
+  const contexto = useContext(PetsContext);
+  if (!contexto) {
+    throw new Error("usePets deve ser usado dentro de <PetsProvider>.");
+  }
+  return contexto;
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/BotaoAdotar.jsx
+   ================================================== */
+
+import { Link } from "react-router-dom";
+import { usePets } from "../context/PetsContext.jsx";
+
+export default function BotaoAdotar({ nomePet }) {
+  const { setPetSelecionado } = usePets();
+  return (
+    <Link
+      className="botao-adotar"
+      to="/adocao"
+      onClick={() => setPetSelecionado(nomePet)}
+      aria-label={`Quero adotar ${nomePet}`}
+    >
+      Quero adotar
+    </Link>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/DadosPet.jsx
+   ================================================== */
+
+export default function DadosPet({ pet }) {
+  return (
+    <div className="dados-pet">
+      <strong>ID:</strong> {pet.id}<br />
+      <strong>Porte:</strong> {pet.porte}<br />
+      <strong>Sexo:</strong> {pet.sexo}<br />
+      <strong>Raça:</strong> {pet.raca}<br />
+      <strong>Cidade:</strong> {pet.cidade}<br />
+      <strong>Faixa etária:</strong> {pet.faixaEtaria}<br />
+      <strong>Status:</strong> {pet.status}
+    </div>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/FiltrosPets.jsx
+   ================================================== */
+
+export default function FiltrosPets({ filtros, onChange }) {
+  function alterar(evento) {
+    onChange({ ...filtros, [evento.target.name]: evento.target.value });
+  }
+
+  return (
+    <div className="filtros">
+      <div>
+        <label htmlFor="busca">Buscar por nome</label>
+        <input
+          type="search"
+          id="busca"
+          name="nome"
+          placeholder="Digite o nome do pet"
+          value={filtros.nome}
+          onChange={alterar}
+        />
+      </div>
+      <div>
+        <label htmlFor="filtro-especie">Espécie</label>
+        <select id="filtro-especie" name="especie" value={filtros.especie} onChange={alterar}>
+          <option value="">Todas</option>
+          <option value="Cão">Cão</option>
+          <option value="Gato">Gato</option>
+        </select>
+      </div>
+      <div>
+        <label htmlFor="filtro-porte">Porte</label>
+        <select id="filtro-porte" name="porte" value={filtros.porte} onChange={alterar}>
+          <option value="">Todos</option>
+          <option value="Pequeno">Pequeno</option>
+          <option value="Médio">Médio</option>
+          <option value="Grande">Grande</option>
+        </select>
+      </div>
+      <div>
+        <label htmlFor="filtro-idade">Faixa etária</label>
+        <select id="filtro-idade" name="faixaEtaria" value={filtros.faixaEtaria} onChange={alterar}>
+          <option value="">Todas</option>
+          <option value="Filhote">Filhote</option>
+          <option value="Jovem">Jovem</option>
+          <option value="Adulto">Adulto</option>
+          <option value="Idoso">Idoso</option>
+        </select>
+      </div>
+    </div>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/Footer.jsx
+   ================================================== */
+
+export default function Footer({ titulo }) {
+  return (
+    <footer>
+      <p>
+        <a href="#inicio">Voltar ao início</a>
+      </p>
+      <p>{titulo}</p>
+    </footer>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/FormularioAdocao.jsx
+   ================================================== */
+
+import { useRef, useState } from "react";
+
+const DADOS_INICIAIS = {
+  nome: "",
+  email: "",
+  telefone: "",
+  idade: "",
+  data: "",
+  cidade: "",
+  tipoAjuda: "",
+  petDesejado: "",
+  animal: "",
+  contatoEmail: false,
+  mensagem: ""
+};
+
+export default function FormularioAdocao({ nomesPets, petInicial = "", onEnviar }) {
+  const [dados, setDados] = useState({ ...DADOS_INICIAIS, petDesejado: petInicial });
+  const [enviado, setEnviado] = useState(false);
+  const confirmacaoRef = useRef(null);
+
+  function alterar(evento) {
+    const { name, value, type, checked } = evento.target;
+    setDados((anterior) => ({
+      ...anterior,
+      [name]: type === "checkbox" ? checked : value
+    }));
+  }
+
+  function enviar(evento) {
+    evento.preventDefault();
+    const form = evento.currentTarget;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    onEnviar?.(dados);
+    setEnviado(true);
+    setDados(DADOS_INICIAIS);
+    requestAnimationFrame(() => {
+      confirmacaoRef.current?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  return (
+    <form action="#" method="post" onSubmit={enviar}>
+      <fieldset>
+        <legend>Dados para contato</legend>
+
+        <label htmlFor="nome">Nome completo</label>
+        <input
+          type="text"
+          id="nome"
+          name="nome"
+          required
+          minLength={3}
+          maxLength={80}
+          pattern="[A-Za-zÀ-ÿ ]{3,80}"
+          autoComplete="name"
+          value={dados.nome}
+          onChange={alterar}
+        />
+
+        <label htmlFor="email">E-mail</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          minLength={5}
+          maxLength={120}
+          autoComplete="email"
+          value={dados.email}
+          onChange={alterar}
+        />
+
+        <label htmlFor="telefone">Telefone</label>
+        <input
+          type="tel"
+          id="telefone"
+          name="telefone"
+          required
+          minLength={10}
+          maxLength={15}
+          pattern="[0-9() +\-]{10,15}"
+          autoComplete="tel"
+          value={dados.telefone}
+          onChange={alterar}
+        />
+
+        <label htmlFor="idade">Idade</label>
+        <input
+          type="number"
+          id="idade"
+          name="idade"
+          required
+          min={18}
+          max={100}
+          value={dados.idade}
+          onChange={alterar}
+        />
+
+        <label htmlFor="data">Data de disponibilidade</label>
+        <input
+          type="date"
+          id="data"
+          name="data"
+          required
+          value={dados.data}
+          onChange={alterar}
+        />
+
+        <label htmlFor="cidade">Cidade</label>
+        <input
+          type="text"
+          id="cidade"
+          name="cidade"
+          required
+          minLength={2}
+          maxLength={60}
+          value={dados.cidade}
+          onChange={alterar}
+        />
+      </fieldset>
+
+      <fieldset>
+        <legend>Interesse</legend>
+
+        <label htmlFor="tipo-ajuda">Como deseja ajudar?</label>
+        <select id="tipo-ajuda" name="tipoAjuda" required value={dados.tipoAjuda} onChange={alterar}>
+          <option value="">Selecione uma opção</option>
+          <option value="adocao">Adotar um pet</option>
+          <option value="lar-temporario">Oferecer lar temporário</option>
+          <option value="voluntario">Ser voluntário</option>
+          <option value="doacao">Fazer uma doação</option>
+        </select>
+
+        <label htmlFor="pet-desejado">Nome do pet desejado</label>
+        <select id="pet-desejado" name="petDesejado" required value={dados.petDesejado} onChange={alterar}>
+          <option value="">Selecione um pet</option>
+          {nomesPets.map((nome) => (
+            <option key={nome} value={nome}>{nome}</option>
+          ))}
+        </select>
+
+        <p className="label-grupo" id="tipo-animal">Qual tipo de animal você prefere?</p>
+        <div className="opcoes" role="radiogroup" aria-labelledby="tipo-animal">
+          <label>
+            <input type="radio" name="animal" value="cao" required checked={dados.animal === "cao"} onChange={alterar} />
+            Cão
+          </label>
+          <label>
+            <input type="radio" name="animal" value="gato" checked={dados.animal === "gato"} onChange={alterar} />
+            Gato
+          </label>
+          <label>
+            <input type="radio" name="animal" value="qualquer" checked={dados.animal === "qualquer"} onChange={alterar} />
+            Qualquer um
+          </label>
+        </div>
+
+        <label>
+          <input type="checkbox" name="contatoEmail" checked={dados.contatoEmail} onChange={alterar} />
+          Aceito receber contato pelo e-mail.
+        </label>
+
+        <label htmlFor="mensagem">Motivo da adoção</label>
+        <textarea
+          id="mensagem"
+          name="mensagem"
+          rows={5}
+          required
+          minLength={20}
+          maxLength={500}
+          placeholder="Conte por que deseja adotar este pet."
+          value={dados.mensagem}
+          onChange={alterar}
+        />
+      </fieldset>
+
+      <button type="submit">Enviar interesse</button>
+
+      <div
+        id="confirmacao"
+        ref={confirmacaoRef}
+        className="confirmacao"
+        aria-live="polite"
+        style={enviado ? { display: "block" } : undefined}
+      >
+        {enviado && "Interesse enviado com sucesso! Em breve entraremos em contato."}
+      </div>
+    </form>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/Header.jsx
+   ================================================== */
+
+export default function Header({ titulo, subtitulo }) {
+  return (
+    <header id="inicio">
+      <p className="site-nome">{titulo}</p>
+      <p className="subtitulo-site">{subtitulo}</p>
+    </header>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/Layout.jsx
+   ================================================== */
+
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import Header from "./Header.jsx";
+import Navegacao from "./Navegacao.jsx";
+import Footer from "./Footer.jsx";
+
+const TITULO_SITE = "Pets para Adoção - Encontre seu novo melhor amigo";
+
+const LINKS = [
+  { para: "/", texto: "Como Ajudar" },
+  { para: "/faq", texto: "FAQ" },
+  { para: "/sobre-o-site", texto: "Sobre o Site" },
+  { para: "/adocao", texto: "Adoção" },
+  { para: "/pets", texto: "Pets" }
+];
+
+export default function Layout() {
+  const { pathname } = useLocation();
+
+  // Ao trocar de rota, volta ao topo da página
+  useEffect(() => {
+    window.scrollTo?.(0, 0);
+  }, [pathname]);
+
+  return (
+    <>
+      <Header
+        titulo={TITULO_SITE}
+        subtitulo="Cães e gatos resgatados esperando por uma família. Cada pet tem uma história e espera pela oportunidade de fazer parte de uma família."
+      />
+      <Navegacao links={LINKS} />
+      <main className="conteudo">
+        <div className="miolo">
+          <Outlet />
+        </div>
+      </main>
+      <Footer titulo={TITULO_SITE} />
+    </>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/Navegacao.jsx
+   ================================================== */
+
+import { NavLink } from "react-router-dom";
+
+export default function Navegacao({ links }) {
+  return (
+    <nav aria-label="Navegação principal">
+      {links.map((link) => (
+        <NavLink key={link.para} to={link.para} end={link.para === "/"}>
+          {link.texto}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/PetCard.jsx
+   ================================================== */
+
+import { Link } from "react-router-dom";
+import DadosPet from "./DadosPet.jsx";
+import BotaoAdotar from "./BotaoAdotar.jsx";
+
+export default function PetCard({ pet }) {
+  return (
+    <article className="card">
+      <img src={pet.imagem} alt={pet.alt} />
+      <div className="card-conteudo">
+        <span>{pet.especie}</span>
+        <h3>{pet.nome}</h3>
+        <p>{pet.idade}</p>
+        <p>{pet.descricao}</p>
+        <DadosPet pet={pet} />
+        <Link
+          className="link-detalhes"
+          to={`/pets/${pet.id}`}
+          aria-label={`Ver detalhes de ${pet.nome}`}
+        >
+          Ver detalhes
+        </Link>
+        <BotaoAdotar nomePet={pet.nome} />
+      </div>
+    </article>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/Secao.jsx
+   ================================================== */
+
+export default function Secao({ id, titulo, children }) {
+  const idTitulo = `${id}-titulo`;
+  return (
+    <section id={id} className="post" aria-labelledby={idTitulo}>
+      <h1 id={idTitulo}>{titulo}</h1>
+      {children}
+    </section>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/components/StatusCarregamento.jsx
+   ================================================== */
+
+export default function StatusCarregamento({ carregando, erro, children }) {
+  if (carregando) {
+    return (
+      <p role="status" className="resultado-busca">
+        Carregando pets...
+      </p>
+    );
+  }
+  if (erro) {
+    return (
+      <p role="alert" className="mensagem-erro">
+        {erro}
+      </p>
+    );
+  }
+  return children;
+}
+
+
+/* ==================================================
+   ARQUIVO: src/pages/Adocao.jsx
+   ================================================== */
+
+import Secao from "../components/Secao.jsx";
+import FormularioAdocao from "../components/FormularioAdocao.jsx";
+import { usePets } from "../context/PetsContext.jsx";
+
+// Lista da Fase 1, usada enquanto a API ainda não respondeu (ou se falhar)
+const NOMES_PADRAO = ["Mel", "Theo", "Luna", "Max", "Nina", "Thor", "Amora", "Bob"];
+
+export default function Adocao() {
+  const { pets, petSelecionado, setPetSelecionado } = usePets();
+  const nomesPets = pets.length ? pets.map((pet) => pet.nome) : NOMES_PADRAO;
+
+  return (
+    <Secao id="adocao" titulo="Quero ajudar na adoção">
+      <p>
+        Preencha o formulário abaixo para demonstrar interesse em adotar, oferecer lar
+        temporário ou atuar como voluntário.
+      </p>
+      <FormularioAdocao
+        nomesPets={nomesPets}
+        petInicial={petSelecionado}
+        onEnviar={() => setPetSelecionado("")}
+      />
+    </Secao>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/pages/ComoAjudar.jsx
+   ================================================== */
+
+import Secao from "../components/Secao.jsx";
+
+export default function ComoAjudar() {
+  return (
+    <Secao id="como-ajudar" titulo="Como Ajudar">
+      <figure>
+        <img
+          src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80"
+          alt="Cão e gato juntos representando a adoção responsável"
+          width="900"
+          height="600"
+        />
+        <figcaption>
+          Adotar é oferecer uma nova oportunidade com carinho e responsabilidade.
+        </figcaption>
+      </figure>
+
+      <h2>Toda ajuda pode transformar uma vida</h2>
+      <p>
+        Existem diversas maneiras de contribuir para que cães e gatos encontrem um lar
+        seguro e recebam os cuidados necessários. Mesmo que você não possa adotar neste
+        momento, ainda pode fazer a diferença.
+      </p>
+
+      <h2>Adote com responsabilidade</h2>
+      <p>
+        Ao adotar, você oferece uma nova oportunidade para um animal que precisa de
+        carinho, proteção e segurança.
+      </p>
+      <p>
+        Antes de tomar essa decisão, avalie se possui tempo, espaço e condições para
+        cuidar do pet durante toda a vida dele.
+      </p>
+
+      <h2>Ofereça um lar temporário</h2>
+      <p>
+        O lar temporário acolhe o animal por um período determinado, enquanto ele aguarda
+        uma família definitiva. Essa ajuda proporciona mais segurança, conforto e atenção
+        ao pet durante o processo de adoção.
+      </p>
+
+      <h2>Faça uma doação</h2>
+      <p>As doações podem ajudar na compra de:</p>
+      <ul>
+        <li>Ração</li>
+        <li>Medicamentos</li>
+        <li>Vacinas</li>
+        <li>Produtos de higiene</li>
+        <li>Cobertores e caminhas</li>
+        <li>Coleiras e guias</li>
+        <li>Materiais para limpeza</li>
+        <li>Consultas e procedimentos veterinários</li>
+      </ul>
+      <p>
+        Antes de realizar uma doação, entre em contato com os responsáveis pelo projeto
+        para conhecer as necessidades atuais e os canais oficiais.
+      </p>
+      <p>
+        <strong>Contato:</strong> mariaisadorabrazmedeiros@gmail.com
+      </p>
+      <p>
+        <strong>Endereço:</strong> XPTO, 999 - Bairro São Francisco - Belo Horizonte/MG
+      </p>
+      <p>
+        <strong>Horário:</strong> Seg. a sex., 9h às 17h
+      </p>
+
+      <h2>Seja voluntário</h2>
+      <p>
+        Você também pode colaborar oferecendo seu tempo e suas habilidades. Os voluntários
+        podem ajudar em atividades como:
+      </p>
+      <ul>
+        <li>Divulgação dos animais</li>
+        <li>Produção de fotos e vídeos</li>
+        <li>Transporte dos pets</li>
+        <li>Organização de campanhas</li>
+        <li>Participação em eventos de adoção</li>
+        <li>Arrecadação de alimentos e materiais</li>
+        <li>Apoio nos cuidados diários</li>
+      </ul>
+
+      <h2>Compartilhe</h2>
+      <p>
+        Divulgar os perfis dos animais disponíveis aumenta as chances de adoção.
+        Compartilhe o site e as publicações do projeto com amigos, familiares e em suas
+        redes sociais.
+      </p>
+      <p>Um simples compartilhamento pode ajudar um pet a encontrar uma família.</p>
+    </Secao>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/pages/Faq.jsx
+   ================================================== */
+
+import Secao from "../components/Secao.jsx";
+
+const PERGUNTAS = [
+  {
+    pergunta: "Como posso adotar um animal?",
+    resposta:
+      "Acesse a página de animais disponíveis, escolha o pet que deseja conhecer e entre em contato por meio do canal informado em seu perfil."
+  },
+  {
+    pergunta: "Quais são os requisitos para adotar?",
+    resposta:
+      "Os requisitos podem variar. Geralmente, o interessado deve ser maior de idade, apresentar identificação e demonstrar condições para oferecer alimentação, cuidados veterinários, segurança e atenção."
+  },
+  {
+    pergunta: "A adoção é gratuita?",
+    resposta:
+      "Normalmente, a adoção não envolve a compra do animal. Porém, o adotante deve estar preparado para os custos de alimentação, vacinação, higiene e cuidados veterinários."
+  },
+  {
+    pergunta: "Posso conhecer o pet antes de adotar?",
+    resposta:
+      "Sim. Sempre que possível, é importante conhecer o animal antes de concluir a adoção para entender seu comportamento e suas necessidades."
+  },
+  {
+    pergunta: "Os animais são vacinados e castrados?",
+    resposta:
+      "Essa informação varia de acordo com cada pet. Consulte o perfil do animal ou entre em contato com os responsáveis."
+  },
+  {
+    pergunta: "Posso adotar se já tenho outros animais?",
+    resposta:
+      "Sim, desde que seja possível realizar uma adaptação segura e gradual. Informe aos responsáveis que você já possui outros animais."
+  },
+  {
+    pergunta: "Posso adotar um animal para outra pessoa?",
+    resposta:
+      "A adoção deve ser realizada pela pessoa que será responsável pelo pet. Animais não devem ser oferecidos como presentes ou surpresas."
+  },
+  {
+    pergunta: "O que acontece se eu não puder mais cuidar do animal?",
+    resposta:
+      "Entre em contato com os responsáveis pela adoção antes de entregar o animal a outra pessoa ou abandoná-lo."
+  },
+  {
+    pergunta: "Como posso ajudar sem adotar?",
+    resposta:
+      "Você pode divulgar os animais, oferecer lar temporário, doar materiais, participar de campanhas ou atuar como voluntário."
+  },
+  {
+    pergunta: "Encontrei um animal abandonado. O que devo fazer?",
+    resposta:
+      "Se for seguro, ofereça água e mantenha o animal protegido do trânsito e de outros perigos. Procure atendimento veterinário ou organizações de proteção animal."
+  },
+  {
+    pergunta: "As informações dos animais são atualizadas?",
+    resposta:
+      "O site busca manter os perfis atualizados, mas um animal pode ser adotado antes da atualização. Entre em contato para confirmar a disponibilidade."
+  }
+];
+
+export default function Faq() {
+  return (
+    <Secao id="faq" titulo="FAQ">
+      <h2>Perguntas frequentes</h2>
+      <p>
+        Encontre respostas para as principais dúvidas sobre adoção, cuidados e
+        funcionamento do site.
+      </p>
+      {PERGUNTAS.map((item) => (
+        <div key={item.pergunta}>
+          <h2>{item.pergunta}</h2>
+          <p>{item.resposta}</p>
+        </div>
+      ))}
+    </Secao>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/pages/NaoEncontrada.jsx
+   ================================================== */
+
+import { Link } from "react-router-dom";
+import Secao from "../components/Secao.jsx";
+
+export default function NaoEncontrada() {
+  return (
+    <Secao id="nao-encontrada" titulo="Página não encontrada">
+      <p>O endereço acessado não existe.</p>
+      <Link to="/">Voltar ao início</Link>
+    </Secao>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/pages/PetDetalhe.jsx
+   ================================================== */
+
+import { Link, useParams } from "react-router-dom";
+import Secao from "../components/Secao.jsx";
+import DadosPet from "../components/DadosPet.jsx";
+import BotaoAdotar from "../components/BotaoAdotar.jsx";
+import StatusCarregamento from "../components/StatusCarregamento.jsx";
+import { usePets } from "../context/PetsContext.jsx";
+
+export default function PetDetalhe() {
+  const { id } = useParams();
+  const { pets, carregando, erro } = usePets();
+  const pet = pets.find((item) => item.id === id);
+
+  if (carregando || erro) {
+    return (
+      <Secao id="pet-detalhe" titulo="Detalhes do pet">
+        <StatusCarregamento carregando={carregando} erro={erro} />
+      </Secao>
+    );
+  }
+
+  if (!pet) {
+    return (
+      <Secao id="pet-detalhe" titulo="Pet não encontrado">
+        <p>Não encontramos um pet com o ID {id}.</p>
+        <Link to="/pets">Voltar para a lista de pets</Link>
+      </Secao>
+    );
+  }
+
+  return (
+    <Secao id="pet-detalhe" titulo={pet.nome}>
+      <figure>
+        <img src={pet.imagem} alt={pet.alt} width="600" height="400" />
+        <figcaption>{pet.descricao}</figcaption>
+      </figure>
+      <span className="selo">{pet.especie}</span>
+      <p>{pet.idade}</p>
+      <DadosPet pet={pet} />
+      <p>
+        <Link to="/pets">Voltar para a lista de pets</Link>
+      </p>
+      <BotaoAdotar nomePet={pet.nome} />
+    </Secao>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/pages/Pets.jsx
+   ================================================== */
+
+import { useState } from "react";
+import Secao from "../components/Secao.jsx";
+import FiltrosPets from "../components/FiltrosPets.jsx";
+import PetCard from "../components/PetCard.jsx";
+import StatusCarregamento from "../components/StatusCarregamento.jsx";
+import { usePets } from "../context/PetsContext.jsx";
+
+const FILTROS_INICIAIS = { nome: "", especie: "", porte: "", faixaEtaria: "" };
+
+export function filtrarPets(pets, filtros) {
+  const nome = filtros.nome.toLowerCase().trim();
+  return pets.filter(
+    (pet) =>
+      pet.nome.toLowerCase().includes(nome) &&
+      (!filtros.especie || pet.especie === filtros.especie) &&
+      (!filtros.porte || pet.porte === filtros.porte) &&
+      (!filtros.faixaEtaria || pet.faixaEtaria === filtros.faixaEtaria)
+  );
+}
+
+export default function Pets() {
+  const { pets, carregando, erro } = usePets();
+  const [filtros, setFiltros] = useState(FILTROS_INICIAIS);
+  const petsFiltrados = filtrarPets(pets, filtros);
+  const quantidade = petsFiltrados.length;
+
+  return (
+    <Secao id="pets" titulo="Pets disponíveis para adoção">
+      <FiltrosPets filtros={filtros} onChange={setFiltros} />
+      <StatusCarregamento carregando={carregando} erro={erro}>
+        <p id="resultado-busca" className="resultado-busca" aria-live="polite">
+          {quantidade} {quantidade === 1 ? "pet encontrado." : "pets encontrados."}
+        </p>
+        <div className="cards">
+          {petsFiltrados.map((pet) => (
+            <PetCard key={pet.id} pet={pet} />
+          ))}
+        </div>
+      </StatusCarregamento>
+    </Secao>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/pages/SobreSite.jsx
+   ================================================== */
+
+import Secao from "../components/Secao.jsx";
+
+export default function SobreSite() {
+  return (
+    <Secao id="sobre-o-site" titulo="Sobre o Site">
+      <h2>Sobre o projeto</h2>
+      <p>
+        Este site foi criado para dar visibilidade a cães e gatos que estão à procura de
+        uma família. Nosso objetivo é facilitar o encontro entre animais disponíveis para
+        adoção e pessoas preparadas para oferecer um lar seguro, responsável e cheio de
+        carinho.
+      </p>
+      <p>
+        Cada perfil apresenta informações importantes sobre o pet, como idade aproximada,
+        porte, personalidade, condições de saúde e necessidades especiais.
+      </p>
+
+      <h2>Nossa missão</h2>
+      <p>
+        Promover a adoção responsável e contribuir para que mais animais tenham acesso a
+        cuidado, proteção e qualidade de vida.
+      </p>
+
+      <h2>Nossa visão</h2>
+      <p>
+        Ser um espaço confiável e acessível para a divulgação de animais disponíveis para
+        adoção.
+      </p>
+
+      <h2>Nossos valores</h2>
+      <ul>
+        <li><strong>Respeito:</strong> todos os animais merecem cuidado e proteção.</li>
+        <li><strong>Responsabilidade:</strong> adotar é assumir um compromisso para toda a vida.</li>
+        <li><strong>Transparência:</strong> as informações devem ser apresentadas de maneira clara.</li>
+        <li><strong>Empatia:</strong> cada animal possui uma história e necessidades específicas.</li>
+        <li><strong>Colaboração:</strong> famílias, voluntários e organizações podem transformar vidas juntos.</li>
+      </ul>
+
+      <h2>Como o site funciona?</h2>
+      <ul>
+        <li>Os animais disponíveis são cadastrados com fotos e informações.</li>
+        <li>O visitante acessa os perfis e conhece as características de cada pet.</li>
+        <li>O visitante entra em contato com os responsáveis.</li>
+        <li>Os responsáveis avaliam as condições para uma adoção segura.</li>
+        <li>Após a aprovação, o animal é encaminhado para sua nova família.</li>
+      </ul>
+
+      <h2>Adoção responsável</h2>
+      <p>
+        A adoção deve ser uma decisão consciente. Antes de adotar, é importante considerar
+        os custos, o espaço disponível, o tempo necessário e as possíveis mudanças na rotina
+        da família.
+      </p>
+
+      <h2>Importante</h2>
+      <p>
+        O site atua como um canal de divulgação e aproximação. A responsabilidade pelas
+        informações, entrevistas, visitas, documentos e entrega dos animais pertence aos
+        responsáveis indicados em cada perfil.
+      </p>
+      <p>
+        Não envie documentos, valores ou informações pessoais sem verificar a identidade e
+        a legitimidade dos envolvidos.
+      </p>
+
+      <h2>Juntos podemos transformar vidas</h2>
+      <p>
+        Cada adoção representa uma nova oportunidade. Ao conhecer, divulgar ou adotar um
+        pet, você contribui para um futuro mais seguro e acolhedor.
+      </p>
+    </Secao>
+  );
+}
+
+
+/* ==================================================
+   ARQUIVO: src/test/setup.js
+   ================================================== */
+
+import "@testing-library/jest-dom/vitest";
+
+
+/* ==================================================
+   ARQUIVO: src/test/dadosTeste.js
+   ================================================== */
+
+export const PETS_TESTE = [
+  { id: "001", nome: "Mel", especie: "Cão", idade: "8 meses", descricao: "Carinhosa e brincalhona.", porte: "Médio", sexo: "Fêmea", raca: "SRD", cidade: "Belo Horizonte/MG", faixaEtaria: "Jovem", status: "Disponível", imagem: "mel.jpg", alt: "Mel, cadela disponível para adoção" },
+  { id: "002", nome: "Theo", especie: "Gato", idade: "1 ano", descricao: "Calmo e companheiro.", porte: "Pequeno", sexo: "Macho", raca: "SRD", cidade: "Belo Horizonte/MG", faixaEtaria: "Jovem", status: "Disponível", imagem: "theo.jpg", alt: "Theo, gato disponível para adoção" },
+  { id: "006", nome: "Thor", especie: "Cão", idade: "1 ano e 6 meses", descricao: "Brincalhão e dócil.", porte: "Grande", sexo: "Macho", raca: "SRD", cidade: "Belo Horizonte/MG", faixaEtaria: "Jovem", status: "Disponível", imagem: "thor.jpg", alt: "Thor, cachorro disponível para adoção" }
+];
+
+export function mockFetchSucesso(dados = PETS_TESTE) {
+  return vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => dados });
+}
+
+export function mockFetchErro() {
+  return vi.fn().mockResolvedValue({ ok: false, status: 500, json: async () => ({}) });
+}
+
+
+/* ==================================================
+   ARQUIVO: src/test/FormularioAdocao.test.jsx
+   ================================================== */
+
+import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import FormularioAdocao from "../components/FormularioAdocao.jsx";
+
+const NOMES = ["Mel", "Theo", "Thor"];
+
+describe("FormularioAdocao (formulário controlado)", () => {
+  it("inicia com o pet selecionado recebido por props", () => {
+    render(<FormularioAdocao nomesPets={NOMES} petInicial="Theo" />);
+    expect(screen.getByLabelText("Nome do pet desejado")).toHaveValue("Theo");
+  });
+
+  it("não envia com campos obrigatórios vazios", async () => {
+    const user = userEvent.setup();
+    const onEnviar = vi.fn();
+    render(<FormularioAdocao nomesPets={NOMES} onEnviar={onEnviar} />);
+
+    await user.click(screen.getByRole("button", { name: "Enviar interesse" }));
+
+    expect(onEnviar).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Interesse enviado com sucesso/)).not.toBeInTheDocument();
+  });
+
+  it("envia os dados preenchidos, mostra a confirmação e limpa o formulário", async () => {
+    const user = userEvent.setup();
+    const onEnviar = vi.fn();
+    render(<FormularioAdocao nomesPets={NOMES} onEnviar={onEnviar} />);
+
+    await user.type(screen.getByLabelText("Nome completo"), "Maria Isadora");
+    await user.type(screen.getByLabelText("E-mail"), "maria@exemplo.com");
+    await user.type(screen.getByLabelText("Telefone"), "31999998888");
+    await user.type(screen.getByLabelText("Idade"), "25");
+    fireEvent.change(screen.getByLabelText("Data de disponibilidade"), { target: { value: "2026-12-01" } });
+    await user.type(screen.getByLabelText("Cidade"), "Belo Horizonte");
+    await user.selectOptions(screen.getByLabelText("Como deseja ajudar?"), "adocao");
+    await user.selectOptions(screen.getByLabelText("Nome do pet desejado"), "Mel");
+    await user.click(screen.getByLabelText("Cão"));
+    await user.click(screen.getByLabelText("Aceito receber contato pelo e-mail."));
+    await user.type(screen.getByLabelText("Motivo da adoção"), "Tenho espaço e tempo para cuidar bem dela.");
+
+    await user.click(screen.getByRole("button", { name: "Enviar interesse" }));
+
+    expect(onEnviar).toHaveBeenCalledWith(
+      expect.objectContaining({ nome: "Maria Isadora", petDesejado: "Mel", animal: "cao", contatoEmail: true })
+    );
+    expect(screen.getByText(/Interesse enviado com sucesso/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Nome completo")).toHaveValue("");
+  });
+});
+
+
+/* ==================================================
+   ARQUIVO: src/test/PetCard.test.jsx
+   ================================================== */
+
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import PetCard from "../components/PetCard.jsx";
+import { PetsProvider } from "../context/PetsContext.jsx";
+import { PETS_TESTE, mockFetchSucesso } from "./dadosTeste.js";
+
+describe("PetCard", () => {
+  beforeEach(() => vi.stubGlobal("fetch", mockFetchSucesso()));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("exibe os dados do pet recebidos por props e o link para o detalhe", async () => {
+    const pet = PETS_TESTE[0];
+    render(
+      <MemoryRouter>
+        <PetsProvider>
+          <PetCard pet={pet} />
+        </PetsProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole("heading", { name: "Mel" })).toBeInTheDocument();
+    expect(screen.getByAltText("Mel, cadela disponível para adoção")).toBeInTheDocument();
+    expect(screen.getByText("Carinhosa e brincalhona.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver detalhes de Mel" })).toHaveAttribute("href", "/pets/001");
+    expect(screen.getByRole("link", { name: "Quero adotar Mel" })).toHaveAttribute("href", "/adocao");
+  });
+});
+
+
+/* ==================================================
+   ARQUIVO: src/test/Pets.test.jsx
+   ================================================== */
+
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import Pets from "../pages/Pets.jsx";
+import { PetsProvider } from "../context/PetsContext.jsx";
+import { mockFetchErro, mockFetchSucesso } from "./dadosTeste.js";
+
+function renderizarPets() {
+  return render(
+    <MemoryRouter>
+      <PetsProvider>
+        <Pets />
+      </PetsProvider>
+    </MemoryRouter>
+  );
+}
+
+describe("Página Pets", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("mostra o carregamento e depois a lista vinda da API", async () => {
+    vi.stubGlobal("fetch", mockFetchSucesso());
+    renderizarPets();
+
+    expect(screen.getByRole("status")).toHaveTextContent("Carregando pets...");
+    expect(await screen.findByRole("heading", { name: "Mel" })).toBeInTheDocument();
+    expect(screen.getByText("3 pets encontrados.")).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalled();
+  });
+
+  it("mostra mensagem de erro quando a API falha", async () => {
+    vi.stubGlobal("fetch", mockFetchErro());
+    renderizarPets();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível carregar os pets");
+  });
+
+  it("filtra os pets pelo nome digitado", async () => {
+    vi.stubGlobal("fetch", mockFetchSucesso());
+    const user = userEvent.setup();
+    renderizarPets();
+
+    await screen.findByRole("heading", { name: "Mel" });
+    await user.type(screen.getByLabelText("Buscar por nome"), "th");
+
+    expect(screen.getByText("2 pets encontrados.")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Mel" })).not.toBeInTheDocument();
+  });
+});
+
+
+/* ==================================================
+   ARQUIVO: README.md
+   ================================================== */
+
+# Pets para Adoção — Fase 2 (React)
+
+Migração do site da Fase 1 (HTML/CSS/JS) para uma aplicação **Vite + React 19**, mantendo o mesmo conteúdo, o mesmo visual, a responsividade e os recursos de acessibilidade.
+
+## 🔗 Deploy público
+
+**URL:** https://SEU-PROJETO.vercel.app  ← _substituir pela URL gerada no deploy_
+
+## Como rodar
+
+```bash
+npm install
+npm run dev      # ambiente de desenvolvimento (http://localhost:5173)
+npm test         # testes com Vitest + Testing Library
+npm run build    # build de produção (pasta dist/)
+```
+
+## Rotas (React Router)
+
+| Rota | Página |
+|------|--------|
+| `/` | Como Ajudar |
+| `/faq` | FAQ |
+| `/sobre-o-site` | Sobre o Site |
+| `/adocao` | Formulário de interesse |
+| `/pets` | Lista de pets com filtros |
+| `/pets/:id` | **Detalhe do pet (rota com parâmetro)** — ex.: `/pets/001` |
+| `*` | Página não encontrada |
+
+## Componentes próprios
+
+Todos recebem dados por **props** e são **compostos** entre si (ex.: `Layout` → `Header` + `Navegacao` + `Outlet` + `Footer`; `PetCard` → `DadosPet` + `BotaoAdotar`; `Secao` recebe `children`).
+
+- `Header`, `Navegacao`, `Footer`, `Layout`
+- `Secao` (envolve o conteúdo de cada página via `children`)
+- `PetCard`, `DadosPet`, `BotaoAdotar`
+- `FiltrosPets`
+- `FormularioAdocao`
+- `StatusCarregamento` (estados de loading e erro)
+
+## Estado local e formulário controlado
+
+- `FormularioAdocao`: todos os campos (texto, e-mail, telefone, idade, data, cidade, selects, rádio, checkbox e textarea) são controlados com `useState`. As validações da Fase 1 (`required`, `minLength`, `pattern`, `min/max`) foram mantidas e o envio usa `checkValidity()`/`reportValidity()` como antes.
+- `Pets`: os filtros (nome, espécie, porte e faixa etária) ficam em `useState`.
+
+## Consumo de API (useEffect + fetch)
+
+Os pets vêm de uma **API mock** em `public/api/pets.json`, buscada com `fetch` dentro de um `useEffect` no `PetsProvider`. São tratados:
+
+- **loading**: mensagem "Carregando pets..." com `role="status"`;
+- **erro**: resposta não-OK ou falha de rede exibem mensagem com `role="alert"`;
+- cancelamento com `AbortController` ao desmontar.
+
+## Context — justificativa
+
+Foi criado o **`PetsContext`** (`src/context/PetsContext.jsx`) porque, com a divisão em rotas, os mesmos dados passaram a ser usados por páginas diferentes que não têm relação de pai e filho:
+
+1. **Lista de pets da API** — usada em `/pets`, em `/pets/:id` e nas opções do formulário em `/adocao`. Com o Context, o `fetch` é feito **uma única vez** e os dados são compartilhados, sem nova requisição a cada troca de página e sem passar props por vários níveis (prop drilling).
+2. **Pet selecionado** — na Fase 1, o botão "Quero adotar" preenchia o campo "Nome do pet desejado" porque tudo estava na mesma página. Agora o botão fica em `/pets` ou `/pets/:id` e o formulário em `/adocao`; o Context guarda o pet escolhido para que o formulário já abra preenchido, preservando o comportamento original.
+
+## Testes
+
+Em `src/test/`, com **Vitest + Testing Library** (`npm test`):
+
+- `PetCard.test.jsx` — renderiza os dados recebidos por props e os links de detalhe e adoção;
+- `Pets.test.jsx` — loading, sucesso da API, erro da API e filtro por nome;
+- `FormularioAdocao.test.jsx` — pet pré-selecionado, bloqueio de envio inválido e envio válido com confirmação e limpeza do formulário.
+
+## Responsividade e acessibilidade (preservadas da Fase 1)
+
+- Mesmo CSS da Fase 1 (`src/index.css`), com os breakpoints de 700px, 768px e 1024px (grid de 1, 2 e 4 colunas).
+- `lang="pt-BR"`, `nav` com `aria-label`, `alt` em todas as imagens, `label` associado a cada campo, `fieldset`/`legend`, foco visível (`:focus-visible`) e `aria-live` no resultado da busca e na confirmação do formulário.
+- Acréscimos: `NavLink` marca a página atual com `aria-current="page"`; cada página tem um `h1`.
+
+## Deploy
+
+**Vercel (recomendado):**
+1. Suba o projeto para um repositório no GitHub.
+2. Em vercel.com → *Add New Project* → importe o repositório (framework detectado: Vite).
+3. Clique em *Deploy* e copie a URL gerada para o topo deste README.
+
+O arquivo `vercel.json` (e `public/_redirects`, para Netlify) redireciona todas as rotas para o `index.html`, evitando erro 404 ao recarregar `/pets/001`.
+
+
 
